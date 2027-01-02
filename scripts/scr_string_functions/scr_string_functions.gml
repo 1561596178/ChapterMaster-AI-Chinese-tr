@@ -112,7 +112,7 @@ function string_plural_count(_string, _variable, _use_x = true) {
 /// @returns {string}
 function localize_count(_count, _term) {
     var _localized_term = localize(_term);
-    return localize("WELCOME_COUNT", [_count, _localized_term, string_plural(_localized_term, _count)]);
+    return localize("WELCOME_COUNT", [_count, _localized_term, localize_plural(_term, _count)]);
 }
 
 /// @function string_truncate
