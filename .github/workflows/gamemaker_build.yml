@@ -127,7 +127,7 @@ jobs:
 
       - name: Install GameMaker CLI
         shell: pwsh
-        run: npm install -g @gamemaker/gm-cli@2.2.0
+        run: npm install -g @gamemaker/gm-cli@2.4.1
 
       - name: Login to GameMaker CLI
         if: env.GM_ACCESS_KEY != ''
