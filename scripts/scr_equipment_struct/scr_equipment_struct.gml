@@ -703,9 +703,7 @@ function gear_weapon_data(search_area = "any", item, wanted_data = "all", sub_cl
         }
         if (wanted_data == "abbreviation" && struct_exists(item_data_set, wanted_data)) {
             var _abbreviation = string(item_data_set[$ wanted_data]);
-            var _localized_abbr = localize(_abbreviation);
-            if (_localized_abbr == _abbreviation) {
-                return _abbreviation;
+                return localize(_abbreviation);
             }
             return _localized_abbr;
         }
