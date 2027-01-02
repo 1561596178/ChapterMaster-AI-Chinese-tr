@@ -1134,7 +1134,10 @@ function draw_selection_filter_group(_button, _all_label, _all_value, _entries, 
             continue;
         }
 
+        var _previous_font = draw_get_font();
+        draw_set_font(cjk_font(_button.font));
         _button.label = string_truncate(localize(_entries[i]), 126);
+        draw_set_font(_previous_font);
         _button.alpha = 1;
         _button.x1 = _row_x;
         _button.y1 = _row_y;
