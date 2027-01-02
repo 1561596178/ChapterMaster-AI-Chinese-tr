@@ -635,11 +635,7 @@ function UnitIndex(units) constructor {
                     array_push(_strings_array, localize(_keys[i]));
                 }
             } else {
-                var _localized_role = localize(_keys[i]);
-                if (variable_global_exists("localization_manager") && !global.localization_manager.needs_cjk) {
-                    _localized_role = string_plural(_localized_role, _count);
-                }
-                array_push(_strings_array, $"{_count} {_localized_role}");
+                array_push(_strings_array, localize_plural_count(_count, _keys[i]));
             }
         }
 
