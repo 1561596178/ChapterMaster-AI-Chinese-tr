@@ -701,6 +701,12 @@ function gear_weapon_data(search_area = "any", item, wanted_data = "all", sub_cl
             item_data_set.name = item;
             return new EquipmentStruct(item_data_set, search_area, quality_request, arti_struct);
         }
+        if (wanted_data == "abbreviation" && struct_exists(item_data_set, wanted_data)) {
+            var _abbreviation = string(item_data_set[$ wanted_data]);
+                return localize(_abbreviation);
+            }
+            return _localized_abbr;
+        }
         if (struct_exists(item_data_set, wanted_data)) {
             if (is_struct(item_data_set[$ wanted_data])) {
                 if (struct_exists(item_data_set[$ wanted_data], quality_request)) {
