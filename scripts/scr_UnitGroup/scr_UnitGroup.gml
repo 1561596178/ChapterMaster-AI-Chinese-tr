@@ -627,13 +627,15 @@ function UnitIndex(units) constructor {
                     if (use_names_for_heads && is_specialist(_keys[i], SPECIALISTS_HEADS) || _keys[i] == active_roles()[eROLE.CAPTAIN]) {
                         _string = role_index[$ _keys[i]][0].name();
                         _italic = true;
+                    } else {
+                        _string = localize(_string);
                     }
                     array_push(_strings_array, {str1: _string, bold: true, italic: _italic});
                 } else {
-                    array_push(_strings_array, string(_keys[i]));
+                    array_push(_strings_array, localize(_keys[i]));
                 }
             } else {
-                array_push(_strings_array, plural_string_role(_keys[i]));
+                array_push(_strings_array, localize_plural_count(_count, _keys[i]));
             }
         }
 
