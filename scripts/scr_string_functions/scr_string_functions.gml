@@ -105,6 +105,56 @@ function string_plural_count(_string, _variable, _use_x = true) {
     return _modified_string;
 }
 
+/// @function localize_plural
+/// @description Returns the localized singular or plural form of a term. Plural forms are
+/// looked up under the English plural key (e.g. "Chaplains"), so each language table can
+/// supply its own plural form. Languages without a plural entry fall back to their localized
+/// singular, and untranslated terms fall back to the English plural.
+/// @param {string} _term English localization key for the singular term.
+/// @param {real} _count Count used to choose between the singular and plural forms.
+/// @returns {string}
+function localize_plural(_term, _count) {
+    if (_count < 2) {
+        return localize(_term);
+    }
+
+    var _plural_key = string_plural(_term, _count);
+    if (!variable_global_exists("localization_manager")) {
+        return _plural_key;
+    }
+
+    var _manager = global.localization_manager;
+    // Chinese nouns do not inflect for number; keep the singular term rather than picking up
+    // an unrelated plural key (for example the "Librarians" formation label) from the table.
+    if (_manager.language == LANG_ZH) {
+        return localize(_term);
+    }
+
+    var _translations = _manager.translations;
+    var _has_plural = struct_exists(_translations, _plural_key) && _translations[$ _plural_key] != "";
+    if (_manager.language == LANG_EN || _has_plural) {
+        return localize(_plural_key);
+    }
+
+    var _has_singular = struct_exists(_translations, _term) && _translations[$ _term] != "";
+    if (_has_singular) {
+        return localize(_term);
+    }
+
+    return _plural_key;
+}
+
+/// @function localize_plural_count
+/// @description Formats a count and a localized term using the existing `{0} {1}` count
+/// template. Pluralization is delegated to localize_plural() so both word order and plural
+/// forms remain under the control of the language table.
+/// @param {real} _count
+/// @param {string} _term English localization key for the singular term.
+/// @returns {string}
+function localize_plural_count(_count, _term) {
+    return localize("{0} {1}", [_count, localize_plural(_term, _count)]);
+}
+
 /// @function string_truncate
 /// @description Truncates a string to fit within a specified pixel width, appending "..." if the string was truncated.
 /// @param {string} _string
